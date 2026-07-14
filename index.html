@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AAASoftBD — SP API Forge · Stored procedures to REST APIs</title>
+  <meta name="description" content="SP API Forge turns SQL Server stored procedures into production-ready .NET 8 REST APIs — typed endpoints, validation, versioning, health checks and a standard response envelope. A developer tool by AAASoftBD." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:title" content="SP API Forge — Stored procedures to REST APIs" />
+  <meta property="og:description" content="Introspect a stored procedure, get a production-ready .NET 8 API. By AAASoftBD." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="/">
+        <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="#12151b" stroke="#d9772a" stroke-width="1.4"/>
+          <path d="M9 20.5l4.5-9 3 6 2-3.5L23 20.5" stroke="#d9772a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="22.5" cy="11" r="2" fill="#0e9e88"/>
+        </svg>
+        <span>AAA<b>Soft</b>BD</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#how">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a class="btn btn-primary" href="#pricing">Get SP API Forge</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="wrap hero">
+      <span class="eyebrow"><span class="dot"></span> AAASoftBD · Developer tools</span>
+      <h1>Turn SQL Server <span class="warm">stored procedures</span> into REST <span class="cool">APIs</span>.</h1>
+      <p class="hero-sub">
+        SP API Forge introspects a procedure — its parameters and result columns — and generates a
+        production-ready .NET&nbsp;8 API: typed endpoints, request validation, versioning, health checks
+        and a standard response envelope. Runs on your machine, exports a solution you own.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#pricing">See pricing</a>
+        <a class="btn btn-ghost" href="#how">How it works</a>
+      </div>
+      <p class="hero-note">.NET 8 · SQL Server · on-prem · no data leaves your network</p>
+
+      <!-- signature: the forge transform -->
+      <div class="forge">
+        <div class="forge-grid">
+          <div class="forge-col in">
+            <div class="cap"><span>stored procedure</span><span class="tag sql">T-SQL</span></div>
+<pre class="code"><span class="k">CREATE PROC</span> <span class="s">MFS.uspGetBalance</span>
+  <span class="p">@AccountNo</span> <span class="k">varchar</span>(20),
+  <span class="p">@AsOfDate</span> <span class="k">date</span>
+<span class="k">AS</span>
+  <span class="k">SELECT</span> AccountNo, Balance,
+         MaturityDate
+  <span class="k">FROM</span>  ...</pre>
+          </div>
+          <div class="forge-mid">
+            <div class="forge-node" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+          <div class="forge-col out">
+            <div class="cap"><span>generated endpoint</span><span class="tag api">REST</span></div>
+<pre class="code"><span class="m">POST</span> /api/v1/get-balance
+{
+  <span class="s">"accountNo"</span>: <span class="s">"0171..."</span>,
+  <span class="s">"asOfDate"</span>: <span class="s">"2026-06-30"</span>
+}
+<span class="c">// typed · validated · versioned</span>
+<span class="c">// standard response envelope</span></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- HOW IT WORKS -->
+    <section class="wrap section" id="how">
+      <div class="section-head">
+        <div class="kicker">How it works</div>
+        <h2>From procedure to deployable API in three steps.</h2>
+        <p>No hand-written controllers. Design it in the app, export a clean solution, open it in Visual Studio.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="num">01</div>
+          <h3>Connect your databases</h3>
+          <p>Add one or more SQL Server connections to a project. Everything runs against your own servers.</p>
+        </div>
+        <div class="step">
+          <div class="num">02</div>
+          <h3>Pick a stored procedure</h3>
+          <p>SP API Forge reads its parameters and result columns, warns you about anything worth knowing, and lets you set the route, version and response format.</p>
+        </div>
+        <div class="step">
+          <div class="num">03</div>
+          <h3>Test, then export</h3>
+          <p>Try each endpoint live, then export a Visual Studio 2022 solution — typed, validated, versioned, ready to run.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="wrap section" id="features">
+      <div class="section-head">
+        <div class="kicker">What you get</div>
+        <h2>Production defaults, not a toy generator.</h2>
+        <p>Every exported project ships with the things real APIs need on day one.</p>
+      </div>
+      <div class="features">
+        <div class="feature">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h10M4 17h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <h3>Typed requests &amp; validation</h3>
+          <p>Each endpoint gets a typed request model with required/length rules, rejected before it reaches SQL.</p>
+        </div>
+        <div class="feature">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="2"/><path d="M8 12l3 3 5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Standard response envelope</h3>
+          <p>Choose a raw payload or a structured success/failure envelope with correlation IDs and result codes.</p>
+        </div>
+        <div class="feature">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <h3>Versioning &amp; health checks</h3>
+          <p>Endpoints are served under a version you choose, with liveness and readiness probes built in.</p>
+        </div>
+        <div class="feature">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 4v5c0 4-3 7-7 9-4-2-7-5-7-9V7l7-4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div>
+          <h3>Auth, baked in</h3>
+          <p>Generate with no auth, an API key, JWT bearer or Windows authentication — wired into the project.</p>
+        </div>
+        <div class="feature">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M8 3H5a2 2 0 00-2 2v3m0 8v3a2 2 0 002 2h3m8-18h3a2 2 0 012 2v3m0 8v3a2 2 0 01-2 2h-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <h3>Standards-friendly errors</h3>
+          <p>Validation and transport errors return RFC&nbsp;9457 problem responses; Swagger is generated for you.</p>
+        </div>
+        <div class="feature">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 17V7a2 2 0 012-2h12a2 2 0 012 2v10M4 17h16M4 17l-1 3h18l-1-3" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div>
+          <h3>Code you own, on-prem</h3>
+          <p>Export a self-contained solution and run it anywhere — no runtime dependency on our tool, no data leaving your network.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="wrap section" id="pricing">
+      <div class="section-head">
+        <div class="kicker">Pricing</div>
+        <h2>Start free. Upgrade when it ships.</h2>
+        <p>Simple licensing for individual developers and teams. On-prem enterprise licensing on request.</p>
+      </div>
+      <div class="plans">
+        <div class="plan">
+          <div class="pname">Free</div>
+          <div class="price">$0</div>
+          <div class="pdesc">Explore the designer and try live endpoints.</div>
+          <ul>
+            <li>Connect databases</li>
+            <li>Analyze procedures</li>
+            <li>Live testing</li>
+            <li>Limited export</li>
+          </ul>
+          <a class="btn btn-ghost" href="contact.html">Start free</a>
+        </div>
+        <div class="plan feature-plan">
+          <div class="pname">Pro <span class="badge">Popular</span></div>
+          <div class="price">$19 <small>/ month</small></div>
+          <div class="pdesc">Everything to ship real APIs, solo.</div>
+          <ul>
+            <li>Unlimited export</li>
+            <li>Typed &amp; validated endpoints</li>
+            <li>Versioning &amp; envelopes</li>
+            <li>All auth modes</li>
+          </ul>
+          <a class="btn btn-primary" href="contact.html">Get Pro</a>
+        </div>
+        <div class="plan">
+          <div class="pname">Team</div>
+          <div class="price">$79 <small>/ month</small></div>
+          <div class="pdesc">Shared projects for a small team.</div>
+          <ul>
+            <li>Everything in Pro</li>
+            <li>Up to 5 seats</li>
+            <li>Shared connections</li>
+            <li>Priority email support</li>
+          </ul>
+          <a class="btn btn-ghost" href="contact.html">Get Team</a>
+        </div>
+        <div class="plan">
+          <div class="pname">Enterprise</div>
+          <div class="price">Custom</div>
+          <div class="pdesc">On-prem license, security review, support.</div>
+          <ul>
+            <li>Self-hosted / air-gapped</li>
+            <li>WSO2 / gateway guidance</li>
+            <li>Onboarding &amp; SLAs</li>
+            <li>Invoice billing</li>
+          </ul>
+          <a class="btn btn-ghost" href="contact.html">Contact sales</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="brand" href="/">
+            <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="#12151b" stroke="#d9772a" stroke-width="1.4"/>
+              <path d="M9 20.5l4.5-9 3 6 2-3.5L23 20.5" stroke="#d9772a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="22.5" cy="11" r="2" fill="#0e9e88"/>
+            </svg>
+            <span>AAA<b>Soft</b>BD</span>
+          </a>
+          <p>Developer tools that turn database logic into clean, deployable APIs.</p>
+        </div>
+        <div class="foot-col">
+          <h4>Product</h4>
+          <a href="#how">How it works</a>
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+        </div>
+        <div class="foot-col">
+          <h4>Legal</h4>
+          <a href="terms.html">Terms &amp; Conditions</a>
+          <a href="refund.html">Refund Policy</a>
+          <a href="privacy.html">Privacy Policy</a>
+        </div>
+        <div class="foot-col">
+          <h4>Company</h4>
+          <a href="contact.html">Contact</a>
+          <a href="refund.html">Support</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© <span id="yr">2026</span> AAASoftBD. All rights reserved.</span>
+        <span class="mor">Payments processed by our reseller Paddle.com — Merchant of Record.</span>
+      </div>
+    </div>
+  </footer>
+  <script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
+</body>
+</html>
